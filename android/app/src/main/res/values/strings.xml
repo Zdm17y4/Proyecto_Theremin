@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">LabSistemasDigitales</string>
+    <string name="title_activity_main">LabSistemasDigitales</string>
+    <string name="package_name">com.universidad.labdigitales</string>
+    <string name="custom_url_scheme">com.universidad.labdigitales</string>
+</resources>

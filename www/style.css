@@ -1,0 +1,424 @@
+/* ===================================================
+   Theremin Digital – Lab Sistemas Digitales UNI
+   Paleta FC-UNI
+   =================================================== */
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --mint: #33FFCC;
+  --mint-dark: #28d4a8;
+  --royal-blue: #1a3a7a;
+  --electric-blue: #007bff;
+  --electric-blue-hover: #0062cc;
+  --electric-blue-active: #004da6;
+  --yellow: #ffea00;
+  --bg: #f4f4f6;
+  --white: #ffffff;
+  --black: #111111;
+  --gray-text: #555;
+  --green: #28a745;
+  --red: #dc3545;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.10);
+  --transition: .22s ease;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+html {
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--black);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Header ---------- */
+#app-header {
+  background: linear-gradient(135deg, var(--mint) 0%, #2be8b8 100%);
+  color: var(--royal-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 18px 20px;
+  box-shadow: 0 4px 20px rgba(51, 255, 204, .30);
+}
+
+#app-header h1 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+/* ---------- Main ---------- */
+#app-main {
+  flex: 1;
+  padding: 20px 16px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ---------- Panels ---------- */
+.panel {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Connection Panel ---------- */
+#connection-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .95rem;
+}
+
+.status-label {
+  font-weight: 600;
+  color: var(--gray-text);
+}
+
+.status-value {
+  font-weight: 700;
+  transition: color var(--transition);
+}
+
+.status-value.disconnected {
+  color: var(--gray-text);
+}
+
+.status-value.connected {
+  color: var(--green);
+}
+
+.status-value.error {
+  color: var(--red);
+}
+
+.btn-connect {
+  width: 100%;
+  max-width: 260px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, var(--electric-blue) 0%, #339aff 100%);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 123, 255, .35);
+  transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+  letter-spacing: .3px;
+}
+
+.btn-connect:active {
+  background: linear-gradient(135deg, var(--electric-blue-active) 0%, var(--electric-blue-hover) 100%);
+  transform: scale(.96);
+  box-shadow: 0 2px 8px rgba(0, 123, 255, .25);
+}
+
+.btn-connect.connected-state {
+  background: linear-gradient(135deg, #5a6268 0%, #6c757d 100%);
+  box-shadow: 0 4px 14px rgba(108,117,125,.30);
+}
+
+/* ---------- Tabs Container ---------- */
+.tabs-container {
+  display: flex;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 6px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+  gap: 6px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 12px 10px;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: .85rem;
+  font-weight: 800;
+  color: var(--gray-text);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-align: center;
+}
+
+.tab-btn:hover {
+  background: #f8f9fa;
+}
+
+.tab-btn.active {
+  background: var(--yellow);
+  color: var(--black);
+  border-color: var(--yellow);
+  box-shadow: 0 2px 10px rgba(255, 234, 0, .30);
+}
+
+.d-none {
+  display: none !important;
+}
+
+/* ---------- Tone Control Panel ---------- */
+#tone-control {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.control-label {
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--gray-text);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ---------- Octave Buttons ---------- */
+.octave-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-octave {
+  flex: 1;
+  padding: 14px 6px;
+  background: var(--white);
+  border: 2px solid #dde1e6;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--black);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.btn-octave:active {
+  transform: scale(.95);
+}
+
+.btn-octave.active {
+  background: linear-gradient(135deg, var(--electric-blue) 0%, #339aff 100%);
+  border-color: var(--electric-blue);
+  color: var(--white);
+  box-shadow: 0 4px 14px rgba(0, 123, 255, .30);
+}
+
+/* ---------- Select (Tonality) ---------- */
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper select {
+  width: 100%;
+  padding: 14px 44px 14px 16px;
+  background: var(--white);
+  border: 2px solid #dde1e6;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--black);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.select-wrapper select:focus {
+  outline: none;
+  border-color: var(--electric-blue);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, .15);
+}
+
+.select-arrow {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-text);
+  pointer-events: none;
+}
+
+/* ---------- Send Button ---------- */
+.btn-send {
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, var(--green) 0%, #2ecc71 100%);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(40, 167, 69, .35);
+  transition: background var(--transition), box-shadow var(--transition), transform var(--transition), opacity var(--transition);
+  letter-spacing: .3px;
+}
+
+.btn-send:active:not(:disabled) {
+  transform: scale(.96);
+  box-shadow: 0 2px 8px rgba(40, 167, 69, .25);
+}
+
+.btn-send:disabled {
+  background: #aab0b8;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ---------- Melody Buttons ---------- */
+.melody-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-melody {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--white);
+  border: 2px solid #dde1e6;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--black);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btn-melody::after {
+  content: '▶';
+  font-size: 1.1rem;
+  color: var(--gray-text);
+}
+
+.btn-melody:active {
+  transform: scale(.98);
+}
+
+.btn-melody.active {
+  background: linear-gradient(135deg, var(--mint) 0%, #2be8b8 100%);
+  border-color: var(--mint-dark);
+  color: var(--royal-blue);
+  box-shadow: 0 4px 14px rgba(51, 255, 204, .30);
+}
+
+.btn-melody.active::after {
+  content: '🎶';
+}
+
+/* ---------- Stop Button ---------- */
+.btn-stop {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, var(--red) 0%, #c82333 100%);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(220, 53, 69, .35);
+  transition: all var(--transition);
+  letter-spacing: .3px;
+}
+
+.btn-stop:active {
+  transform: scale(.96);
+  box-shadow: 0 2px 8px rgba(220, 53, 69, .25);
+}
+
+/* ---------- Footer ---------- */
+#app-footer {
+  text-align: center;
+  padding: 24px 16px 8px;
+  margin-top: auto;
+}
+
+#app-footer p {
+  font-size: .72rem;
+  font-weight: 600;
+  color: #aab0b8;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ---------- Pulse animation for connected state ---------- */
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .55; }
+}
+
+.status-value.connected {
+  animation: pulse-green 2s ease-in-out infinite;
+}
+
+/* ---------- Responsive fine-tuning ---------- */
+@media (max-width: 360px) {
+  #app-header h1 {
+    font-size: 1.15rem;
+  }
+
+  .btn-octave {
+    font-size: .75rem;
+    padding: 12px 4px;
+  }
+}

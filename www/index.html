@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Controlador de Theremin Digital - Laboratorio de Sistemas Digitales UNI">
+  <title>Lab Sistemas Digitales - Theremin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Principal -->
+  <header id="app-header">
+    <h1>Theremin Digital</h1>
+  </header>
+
+  <main id="app-main">
+
+    <!-- Panel de Conexión -->
+    <section id="connection-panel" class="panel">
+      <div class="status-row">
+        <span class="status-label">Estado:</span>
+        <span id="connection-status" class="status-value disconnected">Desconectado</span>
+      </div>
+      <button id="btn-connect" class="btn-connect">Conectar</button>
+    </section>
+
+    <!-- Contenedor de Pestañas -->
+    <div class="tabs-container">
+      <button id="tab-tone" class="tab-btn active">CONTROL DE TONOS</button>
+      <button id="tab-melody" class="tab-btn">MELODIAS AUTOMATICAS</button>
+    </div>
+
+    <!-- Sección de Control de Tonos -->
+    <section id="tone-control" class="panel">
+
+      <!-- Octavas -->
+      <div class="control-group">
+        <label class="control-label">Selección de Octava</label>
+        <div class="octave-buttons">
+          <button id="btn-octave-3" class="btn-octave" data-command="O3">3ra Octava</button>
+          <button id="btn-octave-4" class="btn-octave" data-command="O4">4ta Octava</button>
+          <button id="btn-octave-5" class="btn-octave" data-command="O5">5ta Octava</button>
+        </div>
+      </div>
+
+      <!-- Tonalidad -->
+      <div class="control-group">
+        <label class="control-label" for="select-tonality">Selección de Tonalidad</label>
+        <div class="select-wrapper">
+          <select id="select-tonality">
+            <option value="" disabled selected>— Elegir tonalidad —</option>
+            <option value="T1">Pentatónica Mayor</option>
+            <option value="T2">Pentatónica Menor</option>
+            <option value="T3">Mayor Natural (Do Mayor)</option>
+            <option value="T4">Menor Natural (La Menor)</option>
+          </select>
+          <svg class="select-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Botón de Enviar (nuevo) -->
+      <button id="btn-send" class="btn-send">Enviar Selección</button>
+
+    </section>
+
+    <!-- Sección de Melodías Automáticas -->
+    <section id="melody-control" class="panel d-none">
+      <div class="control-group">
+        <label class="control-label">Selección de Melodía</label>
+        <div class="melody-list">
+          <button class="btn-melody" data-command="M1">Twinkle Twinkle Little Star</button>
+          <button class="btn-melody" data-command="M2">Oda a la Alegría</button>
+          <button class="btn-melody" data-command="M3">Let It Be</button>
+        </div>
+      </div>
+      <!-- Botón de Detener -->
+      <button id="btn-stop-melody" class="btn-stop" data-command="M0">Detener Melodía</button>
+    </section>
+
+    <!-- Footer informativo -->
+    <footer id="app-footer">
+      <p>UNI — Laboratorio de Sistemas Digitales</p>
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
